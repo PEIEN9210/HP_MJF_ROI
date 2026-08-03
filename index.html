@@ -220,6 +220,96 @@
   footer{padding:40px 0 60px;border-top:1px solid var(--line);}
   footer p{font-size:12px;color:var(--ink-faint);line-height:1.8;max-width:760px;}
 
+  /* ---------- PEAK-MOMENT INLINE CTA (below result) ---------- */
+  .result-cta{
+    margin-top:18px;
+    background:var(--amber-pale);
+    border:1.5px solid var(--amber);
+    border-radius:12px;
+    padding:18px 20px;
+    text-align:center;
+  }
+  .result-cta .rc-line{font-size:13px;color:#8a5a0a;margin-bottom:12px;line-height:1.6;}
+  .result-cta .rc-line b{font-family:'IBM Plex Mono',monospace;}
+  .btn-consult{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    background:var(--amber);color:#4a2f00;border:none;
+    padding:14px 20px;border-radius:9px;font-weight:700;font-size:14.5px;
+    cursor:pointer;transition:transform .15s, box-shadow .15s;
+    box-shadow:0 8px 18px rgba(242,169,59,.35);
+  }
+  .btn-consult:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(242,169,59,.42);}
+  .btn-consult svg{width:16px;height:16px;flex-shrink:0;}
+
+  /* ---------- FLOATING STICKY CTA ---------- */
+  .float-cta{
+    position:fixed;right:22px;bottom:22px;z-index:80;
+    display:flex;align-items:center;gap:10px;
+    background:var(--blue-deep);color:#fff;
+    padding:14px 20px 14px 16px;border-radius:100px;
+    border:none;cursor:pointer;font-weight:600;font-size:14px;
+    box-shadow:0 10px 30px rgba(6,48,110,.35);
+    opacity:0;transform:translateY(16px);pointer-events:none;
+    transition:opacity .3s, transform .3s;
+  }
+  .float-cta.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .float-cta .pulse-dot{
+    width:9px;height:9px;border-radius:50%;background:var(--amber);position:relative;flex-shrink:0;
+  }
+  .float-cta .pulse-dot::after{
+    content:'';position:absolute;inset:0;border-radius:50%;background:var(--amber);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{0%{transform:scale(1);opacity:.7;}100%{transform:scale(2.6);opacity:0;}}
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(15,27,45,.55);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:20px;
+    backdrop-filter:blur(2px);
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:#fff;border-radius:18px;max-width:480px;width:100%;
+    padding:32px;position:relative;max-height:90vh;overflow-y:auto;
+    box-shadow:0 30px 70px rgba(15,27,45,.35);
+  }
+  .modal-close{
+    position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;
+    border:none;background:var(--surface-2);color:var(--ink-soft);cursor:pointer;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .modal-box h3{margin:0 0 6px;font-size:20px;font-family:'Space Grotesk',sans-serif;}
+  .modal-box .modal-sub{font-size:13.5px;color:var(--ink-soft);margin:0 0 20px;line-height:1.6;}
+  .modal-summary{
+    background:var(--blue-pale);border-radius:11px;padding:14px 16px;margin-bottom:22px;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;
+  }
+  .modal-summary .ms-item .ms-lbl{font-size:11px;color:var(--blue-deep);opacity:.75;font-family:'IBM Plex Mono',monospace;}
+  .modal-summary .ms-item .ms-val{font-size:14px;font-weight:700;color:var(--blue-deep);font-family:'IBM Plex Mono',monospace;}
+  .form-row{margin-bottom:14px;}
+  .form-row label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--ink-soft);}
+  .form-row input,.form-row textarea{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);outline:none;
+    transition:border-color .15s;
+  }
+  .form-row input:focus,.form-row textarea:focus{border-color:var(--blue);}
+  .form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-submit{
+    width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:9px;
+    font-weight:700;font-size:14.5px;cursor:pointer;margin-top:6px;
+    box-shadow:0 8px 18px rgba(11,95,255,.28);
+  }
+  .form-note{font-size:11.5px;color:var(--ink-faint);text-align:center;margin-top:10px;}
+  .modal-success{text-align:center;padding:20px 0;}
+  .modal-success .ok-icon{
+    width:56px;height:56px;border-radius:50%;background:var(--green-pale);color:var(--green);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:26px;
+  }
+  .modal-success h3{margin-bottom:8px;}
+  .modal-success p{color:var(--ink-soft);font-size:13.5px;line-height:1.7;}
+
   @media(max-width:860px){
     .calc-grid{grid-template-columns:1fr;}
     .models{grid-template-columns:1fr;}
@@ -349,7 +439,16 @@
           <div class="num mono" id="out-payback">67.3 個月</div>
           <div class="sub" id="out-payback-years">約 5.6 年回收初期投資</div>
         </div>
-        <div class="stat-row">
+
+        <div class="result-cta">
+          <div class="rc-line">這是根據您的參數算出的<b id="rc-payback">67.3 個月</b>回收方案 — 想請顧問核對這個數字，並提供正式報價？</div>
+          <button class="btn-consult" onclick="openModal('inline')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="10"/></svg>
+            馬上諮詢我的試算結果
+          </button>
+        </div>
+
+        <div class="stat-row" style="margin-top:16px;">
           <div class="stat-sm">
             <div class="lbl">每月收入</div>
             <div class="num mono" id="out-revenue">$8,400</div>
@@ -432,9 +531,9 @@
     <div class="cta-banner">
       <div>
         <h3>算完覺得資本支出太重？</h3>
-        <p>不想為了快件顧一台 30 萬美金以上的機器？JLC3DP 提供同級 MJF 產能——PA12、PA11、PA12S-HP、PAC Nylon 皆可承接，零件最低 $1 起，無需顧機、無需賭停機。</p>
+        <p>不想為了快件顧一台 30 萬美金以上的機器？上奇科技提供同級 MJF 產能——PA12、PA11、PA12S-HP、PAC Nylon 皆可承接，零件最低 $1 起，無需顧機、無需賭停機。</p>
       </div>
-      <a href="#" class="btn">免費上傳檔案，秒回報價</a>
+      <button class="btn" onclick="openModal('banner')">免費上傳檔案，秒回報價 →</button>
     </div>
   </div>
 </section>
@@ -481,7 +580,73 @@
   </div>
 </footer>
 
+
+<!-- Floating sticky CTA -->
+<button class="float-cta" id="float-cta" onclick="openModal('float')">
+  <span class="pulse-dot"></span>
+  馬上諮詢
+</button>
+
+<!-- Lead capture modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="modal-form-view">
+      <h3>諮詢您的 MJF 試算結果</h3>
+      <p class="modal-sub">留下聯絡方式，顧問會根據您剛才試算的數字，直接提供正式報價與產能建議，24 小時內回覆。</p>
+
+      <div class="modal-summary">
+        <div class="ms-item"><div class="ms-lbl">選定機型</div><div class="ms-val" id="ms-model">HP MJF 5200/5210</div></div>
+        <div class="ms-item"><div class="ms-lbl">預估投資</div><div class="ms-val" id="ms-invest">$350,000</div></div>
+        <div class="ms-item"><div class="ms-lbl">每月淨利</div><div class="ms-val" id="ms-profit">$5,200</div></div>
+        <div class="ms-item"><div class="ms-lbl">回收期</div><div class="ms-val" id="ms-payback">67.3 個月</div></div>
+      </div>
+
+      <form id="lead-form" onsubmit="submitLead(event)">
+        <div class="form-row two">
+          <div>
+            <label for="lf-name">姓名 *</label>
+            <input type="text" id="lf-name" required placeholder="您的姓名">
+          </div>
+          <div>
+            <label for="lf-company">公司名稱 *</label>
+            <input type="text" id="lf-company" required placeholder="公司 / 工廠名稱">
+          </div>
+        </div>
+        <div class="form-row two">
+          <div>
+            <label for="lf-email">Email *</label>
+            <input type="email" id="lf-email" required placeholder="you@company.com">
+          </div>
+          <div>
+            <label for="lf-phone">聯絡電話 *</label>
+            <input type="tel" id="lf-phone" required placeholder="09xx-xxx-xxx">
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="lf-note">補充需求（選填）</label>
+          <textarea id="lf-note" rows="2" placeholder="例如：預計月產量、目前使用的技術、希望對比的機型..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">送出諮詢，24 小時內回覆</button>
+        <div class="form-note">送出即表示您的試算參數將一併提供給顧問，方便直接對焦報價</div>
+      </form>
+    </div>
+
+    <div class="modal-success" id="modal-success-view" style="display:none;">
+      <div class="ok-icon">✓</div>
+      <h3>已收到您的諮詢</h3>
+      <p>顧問將根據您試算的 <b id="succ-payback">67.3 個月</b>回收方案，於 24 小時內與您聯繫並提供正式報價。</p>
+    </div>
+  </div>
+</div>
+
 <script>
+  // ==== Google Apps Script Web App 網址 ====
+  // 貼上 Step 3 部署完成後拿到的網址，格式類似：
+  // https://script.google.com/macros/s/AKfycb.../exec
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjU8ry0t3IkGngD48CD4MfHDq9Y6HCbveKClKZVarR6yg5N62IJF3BHlLUQJbavJXZ/exec';
+
   // ---- model card selection ----
   const modelCards = document.querySelectorAll('.model-card');
   const investInput = document.getElementById('in-invest');
@@ -539,14 +704,24 @@
     const paybackEl = document.getElementById('out-payback');
     const paybackYearsEl = document.getElementById('out-payback-years');
 
+    let paybackText = '無法回收';
     if(profit <= 0){
       paybackEl.textContent = '無法回收';
       paybackYearsEl.textContent = '目前參數下每月淨利為負，請調整收費率或降低營運成本';
     } else {
       const months = invest / profit;
-      paybackEl.textContent = months.toFixed(1) + ' 個月';
+      paybackText = months.toFixed(1) + ' 個月';
+      paybackEl.textContent = paybackText;
       paybackYearsEl.textContent = '約 ' + (months/12).toFixed(1) + ' 年回收初期投資';
     }
+
+    // sync peak-moment CTA + modal summary with latest numbers
+    document.getElementById('rc-payback').textContent = paybackText;
+    document.getElementById('ms-model').textContent = outModel.textContent;
+    document.getElementById('ms-invest').textContent = fmt(invest);
+    document.getElementById('ms-profit').textContent = fmt(profit);
+    document.getElementById('ms-payback').textContent = paybackText;
+    document.getElementById('succ-payback').textContent = paybackText;
 
     // keep hours chip highlight in sync when slider dragged manually
     chips.forEach(c => c.classList.toggle('active', parseInt(c.dataset.hours) === hours));
@@ -566,6 +741,83 @@
       document.getElementById('fill-sls').style.width = (21/24*100) + '%';
     }, 300);
   });
+
+  // ---- floating CTA: appear once user scrolls past the hero race card ----
+  const floatCta = document.getElementById('float-cta');
+  const raceCard = document.querySelector('.race-card');
+  window.addEventListener('scroll', () => {
+    const trigger = raceCard.getBoundingClientRect().bottom < 0;
+    floatCta.classList.toggle('show', trigger);
+  });
+
+  // ---- modal open / close ----
+  const overlay = document.getElementById('modal-overlay');
+  let leadSource = 'unknown';
+
+  function openModal(source){
+    leadSource = source;
+    document.getElementById('modal-form-view').style.display = 'block';
+    document.getElementById('modal-success-view').style.display = 'none';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+  // ---- lead form submit: sends data to your Google Apps Script Web App ----
+  async function submitLead(e){
+    e.preventDefault();
+
+    if(SCRIPT_URL.includes('PASTE_YOUR')){
+      alert('尚未設定 Google Apps Script 網址：請在程式碼開頭的 SCRIPT_URL 貼上你部署後的 Web App 網址。');
+      return;
+    }
+
+    const submitBtn = e.target.querySelector('.form-submit');
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中…';
+
+    const lead = {
+      name: document.getElementById('lf-name').value,
+      company: document.getElementById('lf-company').value,
+      email: document.getElementById('lf-email').value,
+      phone: document.getElementById('lf-phone').value,
+      note: document.getElementById('lf-note').value,
+      source: leadSource,
+      model: outModel.textContent,
+      invest: document.getElementById('out-invest').textContent,
+      monthlyProfit: document.getElementById('out-profit').textContent,
+      payback: document.getElementById('out-payback').textContent
+    };
+
+    try {
+      // 注意：mode 用 'no-cors' + Content-Type 用 'text/plain'
+      // 這是為了避開瀏覽器對 Apps Script 的 CORS 預檢請求（preflight）失敗的問題。
+      // 缺點是瀏覽器端讀不到回傳內容（opaque response），所以這裡採「樂觀更新」：
+      // 只要 fetch 沒有網路層級的錯誤，就視為送出成功。
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(lead)
+      });
+
+      document.getElementById('modal-form-view').style.display = 'none';
+      document.getElementById('modal-success-view').style.display = 'block';
+      document.getElementById('lead-form').reset();
+    } catch(err){
+      console.error('送出失敗:', err);
+      alert('送出失敗，請確認網路連線後再試一次，或直接來電洽詢。');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  }
 </script>
 
 </body>
